@@ -1,3 +1,5 @@
+<div align="center">
+
 # Embedded AI Validation Platform
 
 **Follow a release decision back to the tests that support it.**
@@ -9,19 +11,59 @@ and inspect what blocks the release. EAIV keeps the evidence together for review
 Built by [Vers3Dynamics](https://vers3dynamics.com). Open source, hardware-aware,
 and runnable entirely in simulation.
 
-![Python](https://img.shields.io/badge/python-3.12%2B-blue)
-![Typed](https://img.shields.io/badge/mypy-checked-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
-[![CI](https://github.com/topherchris420/embedded-ai-validation-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/topherchris420/embedded-ai-validation-platform/actions/workflows/ci.yml)
+Python 3.12+ · Typed Python (mypy) · [MIT license](LICENSE) · [CI](https://github.com/topherchris420/embedded-ai-validation-platform/actions/workflows/ci.yml)
+
+**[Run a simulated mission](#quick-start)** · [Understand the gate](#what-a-green-gate-means) · [Hardware status](#supported-hardware) · [Guide](docs/getting-started.md)
 
 Application areas: robotics, autonomous systems, industrial automation,
 medical devices, IoT, and edge-AI research.
 
-![EAIV Mission Control dashboard for reviewing release validation evidence](docs/images/dashboard-preview.png)
+<img src="docs/images/dashboard-preview.png" alt="EAIV Mission Control dashboard for reviewing release validation evidence" width="1000" />
 
 *EAIV Mission Control — release verdict, run status, budget headroom, and
 the prioritized diagnosis, over a guided workflow that goes from choosing a
 target to deciding whether to ship.*
+
+</div>
+
+## Quick start
+
+Three commands from clone to a diagnosed validation result — no hardware,
+no model weights, no emulator:
+
+```bash
+git clone https://github.com/topherchris420/embedded-ai-validation-platform.git
+cd embedded-ai-validation-platform
+pip install -e ".[all]"
+
+eaiv doctor      # is this machine ready? what's missing, and how to fix it
+eaiv demo        # three real simulated runs: reference, candidate, and a failure
+eaiv dashboard   # open EAIV Mission Control on the results
+```
+
+`eaiv demo`'s third run fails on purpose — its sensor stream is degraded
+until the fusion filter genuinely leaves its error envelope — so there is a
+real failure to diagnose. Every metric it produces is labelled
+**simulated**, because none of it was measured on hardware.
+
+Prefer the terminal?
+
+```bash
+# Every suite against the simulated device
+eaiv run --config configs/sim.yaml --suite all
+
+# The full recorded pipeline: validate -> telemetry -> gate -> promote
+eaiv pipeline --config configs/sim.yaml --telemetry-duration 2 --save-baseline first
+eaiv pipeline --config configs/sim.yaml --baseline first
+
+# Inspect and compare what was recorded
+eaiv runs list
+eaiv runs show <run-id>
+eaiv runs compare <baseline-run-id> <candidate-run-id>
+```
+
+See [docs/getting-started.md](docs/getting-started.md) for the guided
+version, including moving from the simulator to real hardware.
 
 ## Capabilities
 
@@ -97,45 +139,6 @@ embedded-ai-validation-platform/
     ├── dashboard/      # Typed data layer + Mission Control UI
     └── rt_perf/        # Real-time profiling
 ```
-
-## Quick start
-
-Three commands from clone to a diagnosed validation result — no hardware,
-no model weights, no emulator:
-
-```bash
-git clone https://github.com/topherchris420/embedded-ai-validation-platform.git
-cd embedded-ai-validation-platform
-pip install -e ".[all]"
-
-eaiv doctor      # is this machine ready? what's missing, and how to fix it
-eaiv demo        # three real simulated runs: reference, candidate, and a failure
-eaiv dashboard   # open EAIV Mission Control on the results
-```
-
-`eaiv demo`'s third run fails on purpose — its sensor stream is degraded
-until the fusion filter genuinely leaves its error envelope — so there is a
-real failure to diagnose. Every metric it produces is labelled
-**simulated**, because none of it was measured on hardware.
-
-Prefer the terminal?
-
-```bash
-# Every suite against the simulated device
-eaiv run --config configs/sim.yaml --suite all
-
-# The full recorded pipeline: validate -> telemetry -> gate -> promote
-eaiv pipeline --config configs/sim.yaml --telemetry-duration 2 --save-baseline first
-eaiv pipeline --config configs/sim.yaml --baseline first
-
-# Inspect and compare what was recorded
-eaiv runs list
-eaiv runs show <run-id>
-eaiv runs compare <baseline-run-id> <candidate-run-id>
-```
-
-See [docs/getting-started.md](docs/getting-started.md) for the guided
-version, including moving from the simulator to real hardware.
 
 ## Installation
 
