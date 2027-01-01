@@ -1,4 +1,3 @@
-<div align="center">
 
 # Embedded AI Validation Platform
 
@@ -24,7 +23,6 @@ medical devices, IoT, and edge-AI research.
 the prioritized diagnosis, over a guided workflow that goes from choosing a
 target to deciding whether to ship.*
 
-</div>
 
 ## Quick start
 
